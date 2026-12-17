@@ -125,70 +125,86 @@ def _log_usage(label, response, status="success", error=None):
 def ask_llm(prompt: str, system: str = "You are a helpful assistant.",
             retries: int | None = None, max_tokens: int | None = None,
             json_mode: bool | None = None) -> str:
-    """Try configured keys in round-robin order; fail over on quota/network errors."""
+    """Call Groq with bounded rate-limit waits and key failover."""
     keys = _ordered_keys()
     last_error = None
-    # One pass across all currently available keys; optional extra passes are bounded.
     extra_passes = max(0, int(os.getenv("GROQ_EXTRA_KEY_PASSES", "0")))
-    attempts = keys * (1 + extra_passes)
-    for attempt, (label, secret) in enumerate(attempts, start=1):
-        try:
-            use_json_mode = (os.getenv("LLM_JSON_MODE", "true").lower() == "true") if json_mode is None else json_mode
-            response = _get_client(label, secret).chat.completions.create(
-                model=MODEL,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": prompt},
-                ],
-                max_tokens=max_tokens or MAX_COMPLETION_TOKENS,
-                response_format={"type": "json_object"} if use_json_mode else None,
-            )
-            choice = response.choices[0]
-            message = choice.message
-            content = message.content
+    rate_limit_retries = max(0, int(os.getenv("GROQ_RATE_LIMIT_RETRIES", "2")))
+    max_wait = max(1.0, float(os.getenv("GROQ_RATE_LIMIT_MAX_WAIT_SECONDS", "90")))
+    use_json_mode = (os.getenv("LLM_JSON_MODE", "true").lower() == "true") if json_mode is None else json_mode
+    token_limit = max_tokens or MAX_COMPLETION_TOKENS
 
-            if not content or not content.strip():
-                print("\n[llm] Empty response diagnostics")
-                print("Model:", response.model)
-                print("Finish reason:", choice.finish_reason)
-                print("Message fields:", list(message.model_dump(exclude_none=True).keys()))
-                print("Refusal:", getattr(message, "refusal", None))
-                print("Tool calls:", getattr(message, "tool_calls", None))
-                print("Usage:", response.usage.model_dump() if response.usage else None)
+    for label, secret in keys * (1 + extra_passes):
+        # Retry the same key after a short TPM/RPM cooldown before failing over.
+        for rate_attempt in range(rate_limit_retries + 1):
+            try:
+                response = _get_client(label, secret).chat.completions.create(
+                    model=MODEL,
+                    messages=[
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": prompt},
+                    ],
+                    max_tokens=token_limit,
+                    response_format={"type": "json_object"} if use_json_mode else None,
+                )
+                choice = response.choices[0]
+                message = choice.message
+                content = message.content
 
-                raise RuntimeError("Groq returned an empty response")
-            _log_usage(label, response)
-            wait_between_actions("LLM response cooldown")
-            return content
-        except RateLimitError as exc:
-            last_error = exc
-            delay = _retry_delay(exc)
-            with _lock:
-                _key_cooldowns[label] = time.time() + delay
-            _log_usage(label, None, "rate_limited", exc)
-            print(f"[groq] {label} rate-limited; cooling down {delay:.1f}s and trying another key")
-        except AuthenticationError as exc:
-            last_error = exc
-            with _lock:
-                _disabled_keys.add(label)
-            _log_usage(label, None, "authentication_failed", exc)
-            print(f"[groq] {label} rejected authentication; disabled for this run")
-        except (APIConnectionError, APITimeoutError) as exc:
-            last_error = exc
-            with _lock:
-                _key_cooldowns[label] = time.time() + 20
-            _log_usage(label, None, "connection_error", exc)
-            print(f"[groq] {label} connection issue; trying another key")
-        except Exception as exc:
-            last_error = exc
-            _log_usage(label, None, "error", exc)
-            # Do not rotate for programming/schema errors that another key won't fix.
-            raise RuntimeError(f"Groq request failed using {label}: {exc}") from exc
+                if not content or not content.strip():
+                    print("\n[llm] Empty response diagnostics")
+                    print("Model:", response.model)
+                    print("Finish reason:", choice.finish_reason)
+                    print("Message fields:", list(message.model_dump(exclude_none=True).keys()))
+                    print("Refusal:", getattr(message, "refusal", None))
+                    print("Tool calls:", getattr(message, "tool_calls", None))
+                    print("Usage:", response.usage.model_dump() if response.usage else None)
+                    raise RuntimeError("Groq returned an empty response")
+
+                _log_usage(label, response)
+                wait_between_actions("LLM response cooldown")
+                return content
+
+            except RateLimitError as exc:
+                last_error = exc
+                delay = min(_retry_delay(exc), max_wait)
+                with _lock:
+                    _key_cooldowns[label] = time.time() + delay
+                _log_usage(label, None, "rate_limited", exc)
+                if rate_attempt < rate_limit_retries:
+                    print(
+                        f"[groq] {label} rate-limited; waiting {delay:.1f}s "
+                        f"before retry {rate_attempt + 1}/{rate_limit_retries}"
+                    )
+                    time.sleep(delay)
+                    continue
+                print(f"[groq] {label} remained rate-limited after {rate_limit_retries} retries; trying another key")
+                break
+
+            except AuthenticationError as exc:
+                last_error = exc
+                with _lock:
+                    _disabled_keys.add(label)
+                _log_usage(label, None, "authentication_failed", exc)
+                print(f"[groq] {label} rejected authentication; disabled for this run")
+                break
+
+            except (APIConnectionError, APITimeoutError) as exc:
+                last_error = exc
+                with _lock:
+                    _key_cooldowns[label] = time.time() + 20
+                _log_usage(label, None, "connection_error", exc)
+                print(f"[groq] {label} connection issue; trying another key")
+                break
+
+            except Exception as exc:
+                last_error = exc
+                _log_usage(label, None, "error", exc)
+                raise RuntimeError(f"Groq request failed using {label}: {exc}") from exc
 
     raise RuntimeError(
         f"All configured Groq keys failed or are rate-limited. Last error: {last_error}"
     ) from last_error
-
 
 def ask_json(prompt: str, system: str, retries: int = 2) -> dict:
     """Ask for a JSON object; malformed output gets one compact correction request."""
