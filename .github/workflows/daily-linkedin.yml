@@ -42,7 +42,7 @@ jobs:
       RESEARCH_MAX_SOURCES: "4"
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_IMAGE_SPACE: ${{ secrets.HF_IMAGE_SPACE }}
-      HF_IMAGE_API: ${{ secrets.HF_IMAGE_API }}
+      HF_IMAGE_API: "/generate"
       IMAGE_PROVIDER: huggingface_space
       IMAGE_FALLBACK: error
       LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
