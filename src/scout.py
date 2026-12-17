@@ -1,6 +1,7 @@
 """Discover trending AI/ML and adjacent engineering stories from multiple feeds."""
 from __future__ import annotations
 import json
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -153,7 +154,7 @@ def pick_topic() -> dict:
     candidates = fetch_candidates()
     if not candidates:
         raise RuntimeError("No fresh trending AI/ML/technology stories were found. Nothing will be published.")
-    candidates = candidates[:60]
+    candidates = candidates[:30]
     covered_titles = [x.get("topic", "") for x in load_covered()[-40:]]
     rows = []
     for i, item in enumerate(candidates):
