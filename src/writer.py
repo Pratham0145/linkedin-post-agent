@@ -143,7 +143,7 @@ def _repair_post(title: str, url: str, source: str, post: str, story: str) -> st
 ARTICLE TITLE: {title}
 ARTICLE URL: {url}
 SOURCE TEXT:
-{source[:14000]}
+{source[:8000]}
 
 OPTIONAL AUTHOR STORY BANK:
 {story or "No personal story supplied. Do not invent personal experience."}
@@ -173,7 +173,7 @@ ARTICLE TITLE: {title}
 ARTICLE URL: {url}
 
 SOURCE TEXT:
-{source[:14000]}
+{source[:8000]}
 
 OPTIONAL AUTHOR STORY BANK:
 {story or "No personal story supplied. Do not invent a personal story."}
