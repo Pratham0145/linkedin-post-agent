@@ -61,13 +61,22 @@ def _age_hours(published: str | None) -> float | None:
         return None
 
 def _google_news_candidates(days: int = 5, per_query: int = 15) -> list[dict]:
+    """Fetch Google News RSS conservatively; stop querying when rate-limited."""
     items, seen = [], set()
-    for query in NEWS_QUERIES:
+    delay_seconds = max(0.0, float(os.getenv("GOOGLE_NEWS_QUERY_DELAY_SECONDS", "2")))
+    for query_index, query in enumerate(NEWS_QUERIES):
         try:
             response = requests.get(
                 GOOGLE_NEWS_RSS, params={"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"},
                 headers=HEADERS, timeout=25,
             )
+            if response.status_code == 429:
+                retry_after = response.headers.get("Retry-After", "")
+                print(
+                    "[scout] Google News rate-limited (429); stopping remaining RSS queries "
+                    f"for this run. Retry-After={retry_after or 'not supplied'}"
+                )
+                break
             response.raise_for_status()
             root = ET.fromstring(response.content)
             for node in root.findall("./channel/item")[:per_query]:
@@ -87,6 +96,8 @@ def _google_news_candidates(days: int = 5, per_query: int = 15) -> list[dict]:
                               "comments": 0, "discovery_source": "Google News RSS"})
         except Exception as exc:
             print(f"[scout] Google News query failed ({query[:45]}): {exc}")
+        if query_index < len(NEWS_QUERIES) - 1 and delay_seconds:
+            time.sleep(delay_seconds)
     return items
 
 def _hacker_news_candidates(days: int = 5, min_points: int = 5, limit: int = 100) -> list[dict]:
