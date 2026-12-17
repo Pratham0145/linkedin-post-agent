@@ -150,8 +150,12 @@ def ask_llm(prompt: str, system: str = "You are a helpful assistant.",
                 # GPT-OSS defaults to medium reasoning, which can consume the
                 # entire completion budget before returning any visible text.
                 if MODEL.startswith("openai/gpt-oss-"):
-                    request_args["reasoning_effort"] = os.getenv("GROQ_REASONING_EFFORT", "low")
-                    request_args["include_reasoning"] = False
+                    # Send provider-specific options through extra_body so older
+                    # OpenAI Python SDK versions do not reject them as kwargs.
+                    request_args["extra_body"] = {
+                        "reasoning_effort": os.getenv("GROQ_REASONING_EFFORT", "low"),
+                        "include_reasoning": False,
+                    }
                 response = _get_client(label, secret).chat.completions.create(**request_args)
                 choice = response.choices[0]
                 message = choice.message
