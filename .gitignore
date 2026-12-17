@@ -3,3 +3,9 @@ venv/
 __pycache__/
 *.pyc
 .linkedin_token.json
+cachepip/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
