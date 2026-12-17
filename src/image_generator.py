@@ -11,12 +11,14 @@ def generate_image(prompt: str, output_path: str) -> str:
     if not space:
         raise RuntimeError("HF_IMAGE_SPACE is missing (example: username/space-name).")
     token = os.getenv("HF_TOKEN", "").strip() or None
-    endpoint = os.getenv("HF_IMAGE_API", "/generate").strip()
-    if not endpoint.startswith("/"):
-        endpoint = "/" + endpoint
+    # Gradio Client expects the api_name declared in the Space (e.g. "generate"),
+    # not the HTTP-style route ("/generate").
+    endpoint = os.getenv("HF_IMAGE_API", "generate").strip().strip("/")
+    if not endpoint:
+        endpoint = "generate"
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    print(f"[image] Connecting to Hugging Face Space: {space}{endpoint}")
+    print(f"[image] Connecting to Hugging Face Space: {space} (API: {endpoint})")
     client = Client(space, token=token)
     result = client.predict(prompt, api_name=endpoint)
     # Gradio image outputs can be a path, a file-data dict, or a tuple/list.
