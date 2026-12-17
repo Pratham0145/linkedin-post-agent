@@ -17,7 +17,7 @@ def generate_image(prompt: str, output_path: str) -> str:
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
     print(f"[image] Connecting to Hugging Face Space: {space}{endpoint}")
-    client = Client(space, hf_token=token)
+    client = Client(space, token=token)
     result = client.predict(prompt, api_name=endpoint)
     # Gradio image outputs can be a path, a file-data dict, or a tuple/list.
     while isinstance(result, (list, tuple)) and result:
