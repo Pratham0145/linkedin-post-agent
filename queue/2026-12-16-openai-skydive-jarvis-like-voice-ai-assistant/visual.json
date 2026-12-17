@@ -1,0 +1,25 @@
+{
+  "tag": "SKYDIVE",
+  "headline": "AI at the Speed of Thought",
+  "subtitle": "Voice‑driven desktop assistant in ChatGPT",
+  "visual_metaphor": "A sleek AI avatar piloting a jet over a glowing computer screen, leavi",
+  "palette": "teal",
+  "points": [
+    {
+      "title": "Real‑time action",
+      "body": "Live video and audio streams let Skydive act 10×‑plus faster than earlier AI com"
+    },
+    {
+      "title": "Visual guidance",
+      "body": "On‑screen overlays draw, annotate, and point to UI elements, teaching tasks as t"
+    },
+    {
+      "title": "Safety & privacy",
+      "body": "Real‑time safeguards block risky moves; screen images and audio are never stored"
+    }
+  ],
+  "facts": [
+    "Skydive completes desktop tasks in about 2 minutes vs 11 minutes before, over 5× faster.",
+    "Response time is 17× faster on the Default tier and 26× faster on the Fastest tier compare"
+  ]
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #0b1220; --panel: #121b2e; --line: #26334d;
+    --text: #f4f6fb; --muted: #93a0b8; --accent: #ffb547; --accent2: #4cc9f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width:1080px; height:1350px; background:var(--bg); color:var(--text);
+    font-family:Arial, sans-serif; position:relative; overflow:hidden; }
+  body.palette-light { --bg:#f4f6fb; --panel:#fff; --line:#d7deea; --text:#172033; --muted:#596579; --accent:#2563eb; --accent2:#a7f3d0; }
+  body.palette-violet { --bg:#100d20; --panel:#211936; --line:#49366a; --text:#f8f5ff; --muted:#b7a9d1; --accent:#c4a7ff; --accent2:#8b5cf6; }
+  body.palette-teal { --bg:#071c20; --panel:#102d32; --line:#24535a; --text:#effdfb; --muted:#9fc5c7; --accent:#5eead4; --accent2:#0f9f91; }
+  body.palette-warm { --bg:#20130e; --panel:#352117; --line:#67432b; --text:#fff8ef; --muted:#d6bba5; --accent:#ffb454; --accent2:#f97316; }
+  .glow { position:absolute; width:700px; height:700px; border-radius:50%;
+    background:radial-gradient(circle, color-mix(in srgb, var(--accent2) 28%, transparent), transparent 70%);
+    top:-260px; right:-220px; }
+  .wrap { position:relative; padding:66px 70px 48px; height:100%; display:flex; flex-direction:column; }
+  .tag { align-self:flex-start; font-size:21px; font-weight:800; letter-spacing:2px;
+    text-transform:uppercase; color:var(--bg); background:var(--accent); padding:11px 20px; border-radius:999px; }
+  h1 { font-size:78px; line-height:1.02; font-weight:850; letter-spacing:-2px; margin-top:30px; }
+  .sub { font-size:29px; color:var(--muted); margin-top:15px; line-height:1.3; }
+  .motif { margin-top:24px; padding:15px 20px; border-left:6px solid var(--accent);
+    color:var(--text); background:color-mix(in srgb, var(--panel) 80%, transparent); font-size:22px; line-height:1.25; }
+  .points { margin-top:28px; display:grid; grid-template-columns:1fr; gap:16px; }
+  .point { min-height:132px; display:flex; gap:25px; align-items:center; background:var(--panel);
+    border:2px solid var(--line); border-radius:24px; padding:25px 28px; }
+  .num { flex:none; width:76px; height:76px; border-radius:22px; background:var(--accent2); color:white;
+    font-size:38px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .point h2 { font-size:35px; font-weight:850; line-height:1.12; }
+  .point p { font-size:25px; color:var(--muted); margin-top:7px; line-height:1.25; }
+  .facts { display:flex; gap:22px; margin-top:25px; }
+  .fact { flex:1; border-left:5px solid var(--accent); padding:2px 0 2px 17px; font-size:22px; line-height:1.3; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center;
+    border-top:2px solid var(--line); padding-top:17px; font-size:20px; color:var(--muted); }
+  .foot strong { color:var(--text); }
+
+  /* Flow: turns the same grounded facts into a connected sequence. */
+  body.layout-flow .points { grid-template-columns:1fr; gap:12px; }
+  body.layout-flow .point { min-height:118px; border-radius:18px; position:relative; }
+  body.layout-flow .num { border-radius:50%; }
+  body.layout-flow .point:not(:last-child):after { content:"↓"; position:absolute; right:34px; bottom:-24px;
+    z-index:2; color:var(--accent); font-size:27px; font-weight:900; }
+
+  /* Comparison: two visual columns with a third takeaway spanning the width. */
+  body.layout-comparison .points { grid-template-columns:1fr 1fr; gap:14px; }
+  body.layout-comparison .point { min-height:178px; display:block; padding:22px; }
+  body.layout-comparison .point:last-child { grid-column:1 / -1; min-height:118px; }
+  body.layout-comparison .num { width:48px; height:48px; border-radius:14px; font-size:25px; margin-bottom:12px; }
+  body.layout-comparison .point h2 { font-size:30px; }
+  body.layout-comparison .point p { font-size:22px; }
+
+  /* Editorial: one large lead idea and two supporting strips. */
+  body.layout-editorial .point:first-child { min-height:210px; border-left:9px solid var(--accent); }
+  body.layout-editorial .point:first-child .num { width:90px; height:90px; font-size:44px; }
+  body.layout-editorial .point:not(:first-child) { min-height:105px; padding:18px 24px; }
+  body.layout-editorial .point:not(:first-child) .num { width:58px; height:58px; font-size:28px; border-radius:16px; }
+  body.layout-editorial .point:not(:first-child) h2 { font-size:30px; }
+  body.layout-editorial .point:not(:first-child) p { font-size:22px; }
+
+  body.layout-cards .point:nth-child(2) { margin-left:26px; }
+  body.layout-cards .point:nth-child(3) { margin-left:52px; }
+</style>
+</head>
+<body class="layout-${layout} palette-${palette}">
+<div class="glow"></div>
+<div class="wrap">
+  <div class="tag">${tag}</div>
+  <h1>${headline}</h1>
+  <div class="sub">${subtitle}</div>
+  <div class="motif">${visual_metaphor}</div>
+  <div class="points">
+    <div class="point"><div class="num">01</div><div><h2>${p1_title}</h2><p>${p1_body}</p></div></div>
+    <div class="point"><div class="num">02</div><div><h2>${p2_title}</h2><p>${p2_body}</p></div></div>
+    <div class="point"><div class="num">03</div><div><h2>${p3_title}</h2><p>${p3_body}</p></div></div>
+  </div>
+  <div class="facts"><div class="fact">${fact1}</div><div class="fact">${fact2}</div></div>
+  <div class="foot"><span>${author_line}</span><span>Source: ${source}</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+n8n now has Agents. They are not the AI Agent node you already use.
+
+The difference, in plain English:
+
+AI Agent node → lives inside one workflow
+n8n Agent → built once, lives in its own tab, used anywhere
+
+One agent can be:
+→ chatted with directly
+→ dropped into a workflow as a node
+→ connected to Slack
+→ run on a schedule
+
+So you define the agent once instead of rebuilding it inside every workflow.
+
+It runs on your own model credential, so token costs go to your provider, not to n8n credits.
+
+For teams: since n8n 3.4.1 (Nov 26), admins can control which nodes and credentials people can use.
+
+The important design question is what should remain centralized: authentication, permissions, rate limits and observability still need clear ownership.
+
+Are you using n8n Agents yet, or still on the AI Agent node?
+
+#n8n #AIAgents #Automation

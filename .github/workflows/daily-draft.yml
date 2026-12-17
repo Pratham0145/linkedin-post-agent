@@ -1,0 +1,51 @@
+name: Daily LinkedIn draft
+
+on:
+  schedule:
+    - cron: "30 14 * * *"     # 14:30 UTC = 8:00 PM IST, draft ready for you tonight
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt && playwright install --with-deps chromium
+
+      - name: Generate draft
+        run: python -m src.pipeline
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          AUTHOR_NAME: ${{ vars.AUTHOR_NAME }}
+          AUTHOR_TITLE: ${{ vars.AUTHOR_TITLE }}
+
+      - name: Open PR for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: draft/${{ github.run_number }}
+          title: "LinkedIn draft ${{ github.run_number }}"
+          commit-message: "Add LinkedIn draft"
+          body: |
+            1. Open `queue/<this draft>/post.txt` and replace the `[MY TAKE: ...]` line with your own experience.
+            2. Check `card.png` and `claims.json`.
+            3. Merge = approved. It posts at the next publish run (8:30 AM IST).
+          add-paths: |
+            queue/
+            data/topics.json

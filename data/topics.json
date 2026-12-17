@@ -1,0 +1,62 @@
+[
+  {
+    "topic": "https://docs.n8n.io/changelog/",
+    "url": "https://docs.n8n.io/changelog/",
+    "date": "2026-12-15"
+  },
+  {
+    "topic": "Gemini Agent",
+    "url": "https://gemini.google/overview/agent/",
+    "date": "2026-12-15"
+  },
+  {
+    "topic": "LLM Memory Calculator",
+    "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+    "date": "2026-12-15"
+  },
+  {
+    "topic": "Show HN: Grad \u2013 open-source post-training stack for developers",
+    "url": "https://github.com/gradiated/grad",
+    "date": "2026-12-15"
+  },
+  {
+    "topic": "360-JEPA: Latent Prediction Is All You Need (2026)",
+    "url": "https://deepcybo-physai.github.io/360-JEPA/",
+    "date": "2026-12-15"
+  },
+  {
+    "topic": "Turn production traces into small models that do one job well",
+    "url": "https://www.gradiated.com/",
+    "date": "2026-12-15"
+  },
+  {
+    "topic": "3M open-weight models, and what's inside one",
+    "url": "https://ngrok.com/blog/open-weight-models",
+    "date": "2026-12-15"
+  },
+  {
+    "topic": "Show HN: AMDA \u2013 Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
+    "url": "https://github.com/cleett/amda",
+    "date": "2026-12-16"
+  },
+  {
+    "topic": "Browser in the Agent API",
+    "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+    "date": "2026-12-16"
+  },
+  {
+    "topic": "Go Contributions in the LLM Era",
+    "url": "https://go.dev/blog/llm-era",
+    "date": "2026-12-16"
+  },
+  {
+    "topic": "OpenAI Skydive: Jarvis-like voice AI assistant",
+    "url": "https://openai.com/index/meet-skydive/",
+    "date": "2026-12-16"
+  },
+  {
+    "topic": "OpenAI Skydive: Jarvis-like voice AI assistant",
+    "url": "https://openai.com/index/meet-skydive/",
+    "date": "2026-12-16"
+  }
+]

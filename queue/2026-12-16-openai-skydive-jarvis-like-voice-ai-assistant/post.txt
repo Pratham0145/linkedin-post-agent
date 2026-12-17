@@ -1,0 +1,11 @@
+🚀 Imagine telling your computer what to do and watching it happen in seconds. OpenAI just launched Skydive – a voice‑and‑text‑driven assistant that turns your words into desktop actions at **10×‑plus the speed of the previous ChatGPT computer‑use feature**. 
+
+In the macOS ChatGPT desktop app, you can start a session with a click or shortcut, speak or type your request, and watch Skydive click, type, and navigate in real‑time. It even overlays graphics, circles buttons, or draws annotations so you can learn on the fly. 
+
+Why it matters: benchmark tests show Skydive finishes a typical task in **≈2 minutes** versus **≈11 minutes** before – a **5× speedup** that brings AI‑assisted work much closer to the pace of human ideas. Real‑time safety checks keep actions under control, and no screen images or audio are stored. 
+
+**Practical takeaway:** If you spend hours stitching together files, formatting reports, or learning new software, Skydive can shave minutes off each step, freeing you to focus on creative decisions rather than repetitive clicks. 
+
+Have you tried voice‑controlled AI on your desktop? How could a faster, visual assistant change your workflow? 
+
+#AI #Productivity #HumanComputerInteraction #OpenAI #Skydive

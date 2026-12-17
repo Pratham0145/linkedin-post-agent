@@ -1,0 +1,29 @@
+LinkedIn automation quality + pacing update
+
+What changed
+- Removed the [MY TAKE] placeholder requirement. The writer must create a complete, source-grounded practical implication and must not invent personal experience.
+- Added deterministic validation for placeholders, hashtags, claim quotes, numeric claims, visual brief fields, image fact excerpts, and field lengths.
+- Increased writer validation attempts to four and added a deliberate pause between failed attempts.
+- Improved JSON parsing error handling and LLM retry handling.
+- Added randomized waits between 10 and 20 seconds after major actions and API responses.
+- Added waits between Hugging Face artwork generation and Python poster composition.
+- Improved artwork prompt to discourage collages, grids, fake text, screenshots and generic AI imagery.
+- Crops generated artwork to 4:5 without stretching it; improved font fallback and normalization of unusual hyphens/square glyphs.
+- Uses the existing verified Space endpoint /generate_image and supports HF_IMAGE_SPACE, HF_IMAGE_API and HF_TOKEN from .env.
+- Removed first-comment publishing. Publishing remains a separate explicit action and is not run by draft generation.
+
+Configuration in .env
+PIPELINE_WAIT_MIN=10
+PIPELINE_WAIT_MAX=20
+IMAGE_PROVIDER=huggingface_space
+IMAGE_FALLBACK=error
+HF_IMAGE_SPACE=pratham007/linkedin-topic-image-generator
+HF_IMAGE_API=/generate_image
+
+Set PIPELINE_WAIT_MIN=0 and PIPELINE_WAIT_MAX=0 only when running offline tests or debugging.
+
+Run
+pip install -r requirements.txt
+python -m src.pipeline
+
+The pipeline creates a draft only. It does not publish to LinkedIn.

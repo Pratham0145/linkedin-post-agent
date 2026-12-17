@@ -1,0 +1,6 @@
+In src/pipeline.py, change only:
+    if provider == "huggingface_space":
+to:
+    if provider in {"huggingface_space", "google"}:
+
+Keep the existing branch body and the rest of pipeline.py unchanged. Do not replace pipeline.py from an older patch because your current copy contains newer topic/LangGraph changes.
