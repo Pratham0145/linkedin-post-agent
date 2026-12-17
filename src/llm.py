@@ -138,15 +138,21 @@ def ask_llm(prompt: str, system: str = "You are a helpful assistant.",
         # Retry the same key after a short TPM/RPM cooldown before failing over.
         for rate_attempt in range(rate_limit_retries + 1):
             try:
-                response = _get_client(label, secret).chat.completions.create(
-                    model=MODEL,
-                    messages=[
+                request_args = {
+                    "model": MODEL,
+                    "messages": [
                         {"role": "system", "content": system},
                         {"role": "user", "content": prompt},
                     ],
-                    max_tokens=token_limit,
-                    response_format={"type": "json_object"} if use_json_mode else None,
-                )
+                    "max_completion_tokens": token_limit,
+                    "response_format": {"type": "json_object"} if use_json_mode else None,
+                }
+                # GPT-OSS defaults to medium reasoning, which can consume the
+                # entire completion budget before returning any visible text.
+                if MODEL.startswith("openai/gpt-oss-"):
+                    request_args["reasoning_effort"] = os.getenv("GROQ_REASONING_EFFORT", "low")
+                    request_args["include_reasoning"] = False
+                response = _get_client(label, secret).chat.completions.create(**request_args)
                 choice = response.choices[0]
                 message = choice.message
                 content = message.content
@@ -159,6 +165,11 @@ def ask_llm(prompt: str, system: str = "You are a helpful assistant.",
                     print("Refusal:", getattr(message, "refusal", None))
                     print("Tool calls:", getattr(message, "tool_calls", None))
                     print("Usage:", response.usage.model_dump() if response.usage else None)
+                    if choice.finish_reason == "length":
+                        raise RuntimeError(
+                            "Groq exhausted max_completion_tokens before producing visible text. "
+                            "For GPT-OSS, lower GROQ_REASONING_EFFORT or increase the completion budget."
+                        )
                     raise RuntimeError("Groq returned an empty response")
 
                 _log_usage(label, response)
