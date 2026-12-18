@@ -15,7 +15,7 @@
     "date": "2026-12-15"
   },
   {
-    "topic": "Show HN: Grad \u2013 open-source post-training stack for developers",
+    "topic": "Show HN: Grad – open-source post-training stack for developers",
     "url": "https://github.com/gradiated/grad",
     "date": "2026-12-15"
   },
@@ -35,7 +35,7 @@
     "date": "2026-12-15"
   },
   {
-    "topic": "Show HN: AMDA \u2013 Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
+    "topic": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
     "url": "https://github.com/cleett/amda",
     "date": "2026-12-16"
   },
@@ -58,5 +58,10 @@
     "topic": "OpenAI Skydive: Jarvis-like voice AI assistant",
     "url": "https://openai.com/index/meet-skydive/",
     "date": "2026-12-16"
+  },
+  {
+    "topic": "The Case Against pgvector",
+    "url": "https://alex-jacobs.com/posts/the-case-against-pgvector/",
+    "date": "2026-12-18"
   }
 ]

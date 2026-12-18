@@ -4,5 +4,9 @@
   },
   "queue/2026-12-16-openai-skydive-jarvis-like-voice-ai-assistant": {
     "post_urn": "urn:li:share:7538915552317214720"
+  },
+  "queue/2026-12-18-the-case-against-pgvector": {
+    "post_urn": "urn:li:share:7539653490692734976",
+    "title": "The Case Against pgvector"
   }
 }
