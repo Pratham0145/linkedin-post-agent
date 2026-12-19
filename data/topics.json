@@ -63,5 +63,10 @@
     "topic": "The Case Against pgvector",
     "url": "https://alex-jacobs.com/posts/the-case-against-pgvector/",
     "date": "2026-12-18"
+  },
+  {
+    "topic": "Introducing GPT-Live-1.2 with full-duplex video",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "date": "2026-12-19"
   }
 ]
