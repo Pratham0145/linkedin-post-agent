@@ -12,5 +12,9 @@
   "queue/2026-12-19-introducing-gpt-live-1-2-with-full-duplex-video": {
     "post_urn": "urn:li:share:7540007143752593410",
     "title": "Introducing GPT-Live-1.2 with full-duplex video"
+  },
+  "queue/2026-12-20-google-research-unveils-model-specializer-for-agen": {
+    "post_urn": "urn:li:share:7540370395288326144",
+    "title": "Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning"
   }
 }
