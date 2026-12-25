@@ -11,6 +11,7 @@ from src.research_agent import research_topic
 from src.scout import pick_topic
 from src.utils import draft_name
 from src.writer import write_post
+from src.quality import review_post
 
 QUEUE = Path("queue")
 
@@ -38,6 +39,13 @@ def run(url: str | None = None, title: str | None = None) -> Path:
     found = [item for item in placeholders if item in post.upper()]
     if found:
         raise RuntimeError(f"Refusing to continue: unfinished placeholders found: {found}")
+
+    quality = review_post(post, topic["title"], topic["url"], source)
+    if not quality["approved"]:
+        raise RuntimeError(
+            f"Quality gate rejected this draft (score {quality['score']}/100). "
+            "See [quality] diagnostics above; refusing to generate/publish it."
+        )
 
     folder = QUEUE / draft_name(topic["title"])
     folder.mkdir(parents=True, exist_ok=True)
@@ -71,6 +79,7 @@ def run(url: str | None = None, title: str | None = None) -> Path:
         "research_source": topic.get("research_source"),
         "sources": source_meta,
         "alt_text": result["image"].get("headline", topic["title"]),
+        "quality_review": quality,
         "first_comment": None,
     }
     (folder / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
