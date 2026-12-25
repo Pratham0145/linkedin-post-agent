@@ -40,10 +40,15 @@ def _request(method: str, table: str, *, params=None, payload=None):
         print("[supabase] not configured; skipping dashboard sync")
         return None
     url, key = config
+    # New sb_secret_* keys are not JWTs; send only the apikey header.
+    # Legacy service_role keys are JWTs and use the Bearer header too.
+    headers = _headers(key, "resolution=merge-duplicates,return=representation" if method.upper() == "POST" and table == "linkedin_posts" else "return=representation")
+    if not key.startswith("eyJ"):
+        headers.pop("Authorization", None)
     response = requests.request(
         method,
         f"{url}/rest/v1/{table}",
-        headers=_headers(key, "resolution=merge-duplicates,return=representation" if method.upper() == "POST" and table == "linkedin_posts" else "return=representation"),
+        headers=headers,
         params=params,
         json=payload,
         timeout=TIMEOUT,
