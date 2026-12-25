@@ -95,28 +95,34 @@ def save_draft(folder: Path, meta: dict[str, Any], post: str) -> None:
         "status": "draft",
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
-    _request(
-        "POST", "linkedin_posts",
-        params={"on_conflict": "slug"},
-        payload=row,
-    )
-    print(f"[supabase] synced draft {slug}")
+    try:
+        _request(
+            "POST", "linkedin_posts",
+            params={"on_conflict": "slug"},
+            payload=row,
+        )
+        print(f"[supabase] synced draft {slug}")
+    except Exception as exc:
+        print(f"[supabase] WARNING: draft sync failed; automation continues: {exc}")
 
 
 def mark_published(folder: Path, post_urn: str) -> None:
     if not _config():
         return
-    _request(
-        "PATCH", "linkedin_posts",
-        params={"slug": f"eq.{folder.name}"},
-        payload={
-            "status": "published",
-            "post_urn": post_urn,
-            "published_at": datetime.now(timezone.utc).isoformat(),
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-        },
-    )
-    print(f"[supabase] marked {folder.name} as published")
+    try:
+        _request(
+            "PATCH", "linkedin_posts",
+            params={"slug": f"eq.{folder.name}"},
+            payload={
+                "status": "published",
+                "post_urn": post_urn,
+                "published_at": datetime.now(timezone.utc).isoformat(),
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            },
+        )
+        print(f"[supabase] marked {folder.name} as published")
+    except Exception as exc:
+        print(f"[supabase] WARNING: publication sync failed; LinkedIn publication remains successful: {exc}")
 
 
 def fetch_posts(limit: int = 500) -> list[dict[str, Any]]:
