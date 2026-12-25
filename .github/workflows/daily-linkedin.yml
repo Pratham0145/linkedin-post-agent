@@ -43,8 +43,10 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_IMAGE_SPACE: ${{ secrets.HF_IMAGE_SPACE }}
       HF_IMAGE_API: "/generate"
+      HF_IMAGE_TIMEOUT_SECONDS: "600"
+      HF_IMAGE_RETRIES: "1"
       IMAGE_PROVIDER: huggingface_space
-      IMAGE_FALLBACK: error
+      IMAGE_FALLBACK: template
       LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
       LINKEDIN_PERSON_ID: ${{ secrets.LINKEDIN_PERSON_ID }}
       LINKEDIN_VERSION: ${{ secrets.LINKEDIN_VERSION }}
