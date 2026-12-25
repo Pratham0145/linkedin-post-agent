@@ -49,7 +49,19 @@ def publish_folder(folder: Path) -> str:
     if not image.is_file():
         raise RuntimeError(f"{key}: card.png is missing; refusing to publish without the image.")
     meta_path = folder / "meta.json"
-    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    if not meta_path.is_file():
+        raise RuntimeError(f"{key}: meta.json is missing; refusing to publish without a quality record.")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    quality = meta.get("quality_review")
+    if not isinstance(quality, dict) or quality.get("approved") is not True:
+        raise RuntimeError(f"{key}: missing or failed quality review; refusing to publish.")
+    try:
+        quality_score = int(quality.get("score", 0))
+    except (TypeError, ValueError):
+        quality_score = 0
+    if quality_score < int(quality.get("minimum_score", 80)):
+        raise RuntimeError(f"{key}: quality score {quality_score} is below the required threshold.")
+    print(f"[quality] publish gate passed: {quality_score}/100")
     # Do not retry create_post: LinkedIn may have accepted the request even if the
     # client lost the response, and retrying could create a duplicate.
     image_urn = linkedin.upload_image(str(image))
