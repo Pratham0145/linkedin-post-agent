@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from dotenv import load_dotenv
 from src import linkedin
-from src.scout import mark_covered
+from src.scout import mark_covered\nfrom src.dashboard_store import mark_published
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "queue"
@@ -72,7 +72,7 @@ def publish_folder(folder: Path) -> str:
     tmp = PUBLISHED.with_suffix(".tmp")
     tmp.write_text(json.dumps(published, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(PUBLISHED)
-    mark_covered(meta.get("title", folder.name), meta.get("source_url", ""))
+    mark_covered(meta.get("title", folder.name), meta.get("source_url", ""))\n    mark_published(folder, post_urn)
     return post_urn
 
 def main():
