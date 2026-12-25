@@ -88,5 +88,10 @@
     "topic": "Elena Samuylova on Large Language Model (LLM)-Based Application Evaluation and LLM as a Judge",
     "url": "https://www.infoq.com/podcasts/llm-based-application-evaluation/",
     "date": "2026-12-23"
+  },
+  {
+    "topic": "Sessions Live, Sandboxes Die: How Perplexity Cut Agent Sandbox Creation From 185ms to 60ms",
+    "url": "https://bex.co/blog/2026/09/07/perplexity-space-session-sandbox-split",
+    "date": "2026-12-25"
   }
 ]

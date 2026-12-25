@@ -28,5 +28,9 @@
   "queue/2026-12-23-elena-samuylova-on-large-language-model-llm-based-": {
     "post_urn": "urn:li:share:7541481097944203264",
     "title": "Elena Samuylova on Large Language Model (LLM)-Based Application Evaluation and LLM as a Judge"
+  },
+  "queue/2026-12-25-sessions-live-sandboxes-die-how-perplexity-cut-age": {
+    "post_urn": "urn:li:share:7542232067376312322",
+    "title": "Sessions Live, Sandboxes Die: How Perplexity Cut Agent Sandbox Creation From 185ms to 60ms"
   }
 }
