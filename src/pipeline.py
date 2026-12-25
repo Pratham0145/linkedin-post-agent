@@ -11,7 +11,7 @@ from src.research_agent import research_topic
 from src.scout import pick_topic
 from src.utils import draft_name
 from src.writer import write_post
-from src.quality import review_post
+from src.quality import review_post\nfrom src.dashboard_store import save_draft
 
 QUEUE = Path("queue")
 
@@ -83,7 +83,7 @@ def run(url: str | None = None, title: str | None = None) -> Path:
         "first_comment": None,
     }
     (folder / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    (folder / "claims.json").write_text(json.dumps(result["claims"], indent=2, ensure_ascii=False), encoding="utf-8")
+    (folder / "claims.json").write_text(json.dumps(result["claims"], indent=2, ensure_ascii=False), encoding="utf-8")\n    save_draft(folder, meta, saved_post)
     (folder / "visual.json").write_text(json.dumps(result["image"], indent=2, ensure_ascii=False), encoding="utf-8")
     wait_between_actions("draft files saved")
     print(f"[save] {folder}")
