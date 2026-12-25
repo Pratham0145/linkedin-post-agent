@@ -57,3 +57,9 @@ revoke all on public.linkedin_manual_metrics from anon, authenticated;
 insert into storage.buckets (id, name, public)
 values ('linkedin-assets', 'linkedin-assets', true)
 on conflict (id) do update set public = true;
+
+-- Explicit Data API grants required by newer Supabase projects.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.linkedin_posts to service_role;
+grant select, insert, update, delete on table public.linkedin_manual_metrics to service_role;
+grant usage, select on all sequences in schema public to service_role;
