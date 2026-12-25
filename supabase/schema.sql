@@ -51,3 +51,9 @@ revoke all on public.linkedin_manual_metrics from anon, authenticated;
 -- Create the Storage bucket separately as PRIVATE if you prefer authenticated
 -- signed URLs. This implementation expects a PUBLIC bucket named linkedin-assets
 -- so images can render in Streamlit; do not upload sensitive content there.
+
+-- Public image bucket for generated post artwork. The dashboard password protects
+-- dashboard records; image URLs are public, so only use this for public post art.
+insert into storage.buckets (id, name, public)
+values ('linkedin-assets', 'linkedin-assets', true)
+on conflict (id) do update set public = true;
