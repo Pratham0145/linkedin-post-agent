@@ -180,7 +180,7 @@ OPTIONAL AUTHOR STORY BANK:
 
 WRITING GUIDANCE:
 - Write a useful, engaging post for a technology/AI audience.
-- Aim for roughly 800-1,200 characters, but prioritize a complete, natural explanation over an exact character count.
+- Target 1,400-1,600 characters, including spaces and hashtags. HARD LIMIT: never exceed 1,650 characters. Count the final post before returning it; if it is too long, shorten it while preserving the hook, core explanation, practical takeaway, and hashtags. The downstream quality gate rejects posts above 1,800 characters, so leave a safe buffer.
 - Start with a strong, specific hook.
 - Use short paragraphs and clear language. A few arrow bullets are okay.
 - Explain what happened, why it matters, and a practical implication.
