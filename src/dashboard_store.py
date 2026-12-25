@@ -81,7 +81,11 @@ def save_draft(folder: Path, meta: dict[str, Any], post: str) -> None:
         print("[supabase] not configured; dashboard record not synced")
         return
     slug = folder.name
-    image_url = upload_image(folder / "card.png", slug)
+    try:
+        image_url = upload_image(folder / "card.png", slug)
+    except Exception as exc:
+        image_url = None
+        print(f"[supabase] WARNING: image upload failed; automation continues: {exc}")
     quality = meta.get("quality_review") or {}
     row = {
         "slug": slug,
