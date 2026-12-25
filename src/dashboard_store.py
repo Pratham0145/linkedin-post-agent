@@ -43,7 +43,7 @@ def _request(method: str, table: str, *, params=None, payload=None):
     response = requests.request(
         method,
         f"{url}/rest/v1/{table}",
-        headers=_headers(key),
+        headers=_headers(key, "resolution=merge-duplicates,return=representation" if method.upper() == "POST" and table == "linkedin_posts" else "return=representation"),
         params=params,
         json=payload,
         timeout=TIMEOUT,
