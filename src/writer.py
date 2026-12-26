@@ -188,7 +188,7 @@ WRITING GUIDANCE:
 - ABSOLUTELY NEVER output [MY TAKE], [MY TAKE: ...], [INSERT], [YOUR TAKE], TODO, TBD, ellipses as missing content, or any bracketed instruction/placeholder.
 - Do not ask the reader or author to fill in any missing text.
 - If no personal experience is supplied, write an objective takeaway based on the source; do not invent a first-person story.
-- Stay faithful to the source. Do not invent facts, quotes, statistics, dates, benchmarks, or first-person experiences.
+- Preserve every source statistic exactly as written. If the source says 51%, write 51% (never round it to “half”, “about half”, or another approximation). Do not change units, qualifiers, comparisons, or timeframes.\n- Separate reported facts from interpretation. Do not predict adoption, call something a future standard, or make market-impact claims unless the source explicitly supports them.\n- Avoid speculative phrases such as “could become the new standard”, “will transform the industry”, or similar predictions unless directly attributed to the source.\n- Stay faithful to the source. Do not invent facts, quotes, statistics, dates, benchmarks, or first-person experiences.
 - Avoid hype and generic promotional language.
 - Finish with a natural question or takeaway and a few relevant hashtags.
 - Do not force an exact hashtag count or rigid hashtag placement.
