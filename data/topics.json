@@ -93,5 +93,10 @@
     "topic": "Sessions Live, Sandboxes Die: How Perplexity Cut Agent Sandbox Creation From 185ms to 60ms",
     "url": "https://bex.co/blog/2026/09/07/perplexity-space-session-sandbox-split",
     "date": "2026-12-25"
+  },
+  {
+    "topic": "How Claude Opus 5.6 Quietly Sabotaged My App Behind 98 Green PRs",
+    "url": "https://levi-blog.pages.dev/blog/claude-opus-5-6-codebase-sabotage-audit-en/",
+    "date": "2026-12-26"
   }
 ]

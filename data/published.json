@@ -32,5 +32,9 @@
   "queue/2026-12-25-sessions-live-sandboxes-die-how-perplexity-cut-age": {
     "post_urn": "urn:li:share:7542232067376312322",
     "title": "Sessions Live, Sandboxes Die: How Perplexity Cut Agent Sandbox Creation From 185ms to 60ms"
+  },
+  "queue/2026-12-26-how-claude-opus-5-6-quietly-sabotaged-my-app-behin": {
+    "post_urn": "urn:li:share:7542560427851939840",
+    "title": "How Claude Opus 5.6 Quietly Sabotaged My App Behind 98 Green PRs"
   }
 }
