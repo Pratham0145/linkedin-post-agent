@@ -160,7 +160,7 @@ Rules:
 - Return exactly one JSON object matching this schema:
 {SCHEMA}
 '''
-    repaired = ask_json(repair_prompt, SYSTEM, retries=1)
+    repaired = ask_json(repair_prompt, SYSTEM, retries=2)
     value = repaired.get("post", "") if isinstance(repaired, dict) else ""
     return str(value or "").strip()
 
@@ -199,7 +199,7 @@ WRITING GUIDANCE:
 Return exactly one JSON object matching this schema:
 {SCHEMA}
 '''
-    result = ask_json(prompt, SYSTEM, retries=1)
+    result = ask_json(prompt, SYSTEM, retries=2)
     post = result.get("post", "") if isinstance(result, dict) else ""
     post = str(post or "").strip()
     if not post:
